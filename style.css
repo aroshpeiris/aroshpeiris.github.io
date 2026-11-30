@@ -694,3 +694,25 @@ section[data-w]::before{font-size:clamp(3.2rem,19vw,5.5rem);-webkit-text-stroke-
 .art-in h3{font-size:1.05rem}
 .pg-txt{padding:22px 18px}
 }
+
+/* ===== v19: hero fades in nicely; phone hero fits the first screen with no overlaps ===== */
+@keyframes hfade{from{opacity:0}to{opacity:1}}
+@keyframes flIn{from{opacity:0;transform:scale(.4) translateY(14px)}to{opacity:1;transform:none}}
+#heroFx{animation:hfade 1.6s ease both .2s}
+.hl>*{animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+.hv img{animation:photoIn 1.5s cubic-bezier(.2,.7,.2,1) both .5s,floaty 6s ease-in-out 2s infinite alternate}
+.fl{animation:flIn .7s cubic-bezier(.2,.9,.3,1.3) both,bob 5s ease-in-out infinite alternate}
+.f1{animation-delay:1s,1.7s}.f2{animation-delay:1.15s,1.2s}.f3{animation-delay:1.3s,1.4s}.f4{animation-delay:1.45s,1.6s}
+@media(max-width:800px){
+.hero{min-height:100vh;min-height:100svh;padding:88px 0 0}
+.panel{min-height:calc(100svh - 88px);padding:0 20px}
+.pill{margin-bottom:14px}
+.hero h1{margin:4px 0 8px}.typed-line{margin-bottom:10px}
+.hdesc{margin-bottom:18px;font-size:.92rem;line-height:1.6}
+.hstats{display:none}
+.hv{flex:1 1 auto;min-height:260px;margin-top:8px;justify-content:center;align-items:flex-end}
+.hv img{height:auto;max-width:86%;max-height:max(260px,calc(100svh - 450px))}
+.f1{top:5%;left:3%}.f2{top:15%;right:3%}.f3{top:54%;bottom:auto;left:2%}.f4{top:34%;bottom:auto;right:4%}
+.fl{width:44px;height:44px;font-size:.95rem;border-radius:12px}
+}
+@media(max-width:340px){.f3,.f4{display:none}}
