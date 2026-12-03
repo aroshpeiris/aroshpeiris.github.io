@@ -219,8 +219,7 @@ if(matchMedia('(pointer:fine)').matches){const au=$('#aurora');
  if(!L.length){sec.style.display='none';return}
  const tg=a=>a.tag||'Article',tags=['All',...new Set(L.map(tg))],bar=document.createElement('div');bar.className='art-chips';box.before(bar);
  const chips=tags.length>2?tags.map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>show(t);bar.appendChild(b);return b}):(bar.hidden=true,[]);
- const cards=L.map(a=>{const el=document.createElement('a');el.className='art';el.href=a.link||'#';
-  if(a.link&&a.link!=='#'){el.target='_blank';el.rel='noopener'}else el.addEventListener('click',e=>e.preventDefault());
+ const cards=L.map(a=>{const el=document.createElement('a');el.className='art';el.href='#';el.addEventListener('click',e=>{e.preventDefault();openArticle(a)});
   el.innerHTML='<div class="art-th"><span class="art-tag"></span></div><div class="art-in"><small class="art-meta"></small><h3></h3><p></p><span class="art-go">Read article</span></div>';
   el.querySelector('.art-th').style.backgroundImage=(a.thumb?"url('"+a.thumb+"'),":'')+'linear-gradient(135deg,#2a2a2a,#121212)';
   el.querySelector('.art-tag').textContent=tg(a);el.querySelector('.art-meta').textContent=[a.date,a.read].filter(Boolean).join('  \u00B7  ');
@@ -228,3 +227,31 @@ if(matchMedia('(pointer:fine)').matches){const au=$('#aurora');
  function show(f){cards.forEach((c,i)=>{c.classList.toggle('hide',f!=='All'&&tg(L[i])!==f);c.classList.remove('feat')});
   if(f==='All'&&cards.length>2)cards[0].classList.add('feat');chips.forEach(b=>b.classList.toggle('on',b.textContent===f))}
  show('All')})();
+
+// ---- Pop-ups: contact (small) + article reader (scrollable, no new tab) ----
+const cpop=$('#cpop'),apop=$('#apop');let popOpen=null;
+function openPop(p){if(popOpen)return;popOpen=p;p.hidden=false;void p.offsetWidth;p.classList.add('open');document.body.style.overflow='hidden';history.pushState({pop:1},'')}
+function closePop(fromBack){const p=popOpen;if(!p)return;popOpen=null;p.classList.remove('open');setTimeout(()=>{p.hidden=true},260);document.body.style.overflow='';if(!fromBack&&history.state&&history.state.pop)history.back()}
+document.querySelectorAll('.pop').forEach(p=>{p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-x]'))closePop()})});
+addEventListener('popstate',()=>{if(popOpen)closePop(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&popOpen)closePop()});
+document.querySelectorAll('.nav a[href="#contact"],.hero a[href="#contact"],#aboutme a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPop(cpop)}));
+cpop.querySelector('[data-form]').addEventListener('click',e=>{e.preventDefault();closePop();setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),320)});
+function openArticle(a){const b=$('#apBody'),sc=$('#apScroll');b.innerHTML='';
+ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ const cv=mk('div','ap-cover');if(a.thumb){cv.style.backgroundImage="url('"+a.thumb+"')"}else cv.hidden=true;b.appendChild(cv);
+ const box=mk('div','ap-in');b.appendChild(box);
+ box.appendChild(mk('span','art-tag ap-tag',a.tag||'Article'));
+ box.appendChild(mk('h2','',a.title||''));
+ box.appendChild(mk('small','art-meta',[a.date,a.read].filter(Boolean).join('  \u00B7  ')));
+ let src=a.body;if(typeof src==='string')src=src.split(/\n\s*\n/);if(!src||!src.length)src=[a.desc||''];
+ let ul=null;src.forEach(t=>{t=String(t).trim();if(!t)return;
+  if(t.startsWith('- ')){if(!ul){ul=mk('ul');box.appendChild(ul)}ul.appendChild(mk('li','',t.slice(2)));return}ul=null;
+  if(t.startsWith('## '))box.appendChild(mk('h3','',t.slice(3)));
+  else if(t.startsWith('> '))box.appendChild(mk('blockquote','',t.slice(2)));
+  else box.appendChild(mk('p','',t))});
+ const f=mk('div','ap-foot');
+ if(a.link&&a.link!=='#'){const l=mk('a','btn2','Read the original');l.href=a.link;l.target='_blank';l.rel='noopener';f.appendChild(l)}
+ const x=mk('button','btn2','Back to articles');x.type='button';x.setAttribute('data-x','');f.appendChild(x);box.appendChild(f);
+ sc.scrollTop=0;$('#apProg').style.width='0';openPop(apop)}
+$('#apScroll').addEventListener('scroll',e=>{const s=e.target,m=s.scrollHeight-s.clientHeight;$('#apProg').style.width=(m>0?s.scrollTop/m*100:0)+'%'},{passive:true});
