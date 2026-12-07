@@ -235,8 +235,12 @@ function closePop(fromBack){const p=popOpen;if(!p)return;popOpen=null;p.classLis
 document.querySelectorAll('.pop').forEach(p=>{p.addEventListener('click',e=>{if(e.target===p||e.target.closest('[data-x]'))closePop()})});
 addEventListener('popstate',()=>{if(popOpen)closePop(true)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&popOpen)closePop()});
-document.querySelectorAll('.nav a[href="#contact"],.hero a[href="#contact"],#aboutme a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPop(cpop)}));
-cpop.querySelector('[data-form]').addEventListener('click',e=>{e.preventDefault();closePop();setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),320)});
+document.querySelectorAll('.nav a[href="#contact"],.hero a[href="#contact"],#aboutme a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openPop(cpop);if(matchMedia('(pointer:fine)').matches)setTimeout(()=>cform.elements.name.focus(),380)}));
+const cform=$('#cform'),cmsg=$('#cMsg');
+cform.addEventListener('submit',async e=>{e.preventDefault();cmsg.className='cs-msg';cmsg.textContent='Sending...';
+ try{const r=await fetch(cform.action,{method:'POST',body:new FormData(cform),headers:{Accept:'application/json'}});if(!r.ok)throw 0;
+  cmsg.classList.add('ok');cmsg.textContent='Thanks! Your message has been sent.';cform.reset()}
+ catch(err){cmsg.classList.add('err');cmsg.textContent='Something went wrong. Please WhatsApp me instead.'}});
 function openArticle(a){const b=$('#apBody'),sc=$('#apScroll');b.innerHTML='';
  const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
  const cv=mk('div','ap-cover');if(a.thumb){cv.style.backgroundImage="url('"+a.thumb+"')"}else cv.hidden=true;b.appendChild(cv);
