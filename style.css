@@ -796,3 +796,38 @@ section[data-w]::before{font-size:clamp(3.2rem,19vw,5.5rem);-webkit-text-stroke-
 @media(max-width:800px){.cs-photo{height:100%;max-width:46%}}
 .cs-photo{max-width:50%}@media(max-width:800px){.cs-photo{max-width:46%}}
 @media(max-width:800px){.cs-photo{right:56px;height:90%;max-width:42%}}
+
+/* ===== Packages & pricing ===== */
+.eyon-header{max-width:720px;margin-bottom:34px}
+.eyon-badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:2px;color:var(--y);border:1px solid rgba(255,214,10,.5);border-radius:30px;padding:6px 14px;margin-bottom:14px}
+.eyon-header h2.big{margin-bottom:14px}
+.eyon-header p{font-weight:300;opacity:.8;line-height:1.7}.eyon-header strong{color:var(--y);font-weight:600}
+.eyon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;padding-top:12px}
+.eyon-card,.eyon-single-rates{position:relative;border-radius:26px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.35)}
+.eyon-card{display:flex;flex-direction:column;padding:32px 26px 26px;transition:transform .4s,box-shadow .4s}
+.eyon-card:hover{transform:translateY(-6px)}
+.eyon-card.popular{border-color:rgba(255,214,10,.7);background:linear-gradient(160deg,rgba(255,214,10,.17),rgba(255,255,255,.04));box-shadow:0 24px 60px rgba(255,214,10,.14);transform:translateY(-10px)}
+.eyon-card.popular:hover{transform:translateY(-16px)}
+.popular-tag{position:absolute;top:-13px;left:26px;background:var(--y);color:var(--d);font-size:.66rem;font-weight:800;letter-spacing:1.5px;padding:6px 14px;border-radius:30px}
+.eyon-card h3{font-size:1.2rem;font-weight:700}
+.eyon-price{font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;color:var(--y);margin:12px 0 4px;line-height:1.1}
+.eyon-price span{font-size:.8rem;font-weight:400;color:var(--l);opacity:.65}
+.eyon-desc{font-size:.88rem;opacity:.75;font-weight:300;line-height:1.6;margin-bottom:18px}
+.eyon-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:26px;font-size:.9rem}
+.eyon-features li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
+.eyon-features li::before{content:"";flex:none;width:6px;height:11px;margin:3px 4px 0 2px;border-right:2.5px solid var(--y);border-bottom:2.5px solid var(--y);transform:rotate(45deg)}
+.eyon-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:50px;border:1px solid rgba(255,214,10,.6);color:var(--y);font-weight:600;font-size:.9rem;transition:.3s}
+.eyon-btn:hover,.eyon-btn.primary-btn{background:var(--y);color:var(--d)}
+.eyon-btn.primary-btn:hover{box-shadow:0 10px 26px rgba(255,214,10,.35)}
+.eyon-single-rates{margin-top:34px;padding:26px}
+.eyon-single-rates h4{font-size:1.1rem;font-weight:700;margin-bottom:16px}
+.single-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.single-item{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.single-item span{font-size:.8rem;opacity:.7}.single-item strong{font-size:.92rem;color:var(--y);line-height:1.5;font-weight:600}
+@media(max-width:800px){
+.eyon-grid{grid-template-columns:1fr;gap:26px}
+.eyon-card{padding:28px 20px 22px}
+.eyon-card.popular,.eyon-card.popular:hover{transform:none}
+.single-grid{grid-template-columns:1fr}
+.eyon-single-rates{padding:20px 16px}
+}
